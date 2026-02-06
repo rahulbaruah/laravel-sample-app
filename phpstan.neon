@@ -1,0 +1,35 @@
+includes:
+    - ./vendor/larastan/larastan/extension.neon
+    - ./vendor/nesbot/carbon/extension.neon
+
+parameters:
+    phpVersion: 80300 # Represents PHP 8.3
+    paths:
+        - app/
+
+    #   Level 9 is the highest level
+    level: 5
+
+    ignoreErrors:
+        - '#^Unsafe usage of new static#'
+        - identifier: property.notFound
+        - identifier: method.notFound
+        -
+            message: '#.*#'
+            path: app/Models/User.php
+        -
+            message: '#.*#'
+            path: app/Traits/AddsToast.php
+        -
+            message: '#.*#'
+            path: app/Traits/DisableFactoryCallbacks.php
+
+    excludePaths:
+        - ./*/Providers/TelescopeServiceProvider.php
+        - ./*/Exceptions/Handler.php
+        - ./*/Http/Resources
+
+    #    checkMissingIterableValueType: false
+
+    universalObjectCratesClasses:
+        - Illuminate\Http\Resources\Json\JsonResource

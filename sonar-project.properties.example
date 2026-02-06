@@ -1,0 +1,13 @@
+# Required properties
+sonar.projectKey=laravel-app
+sonar.projectName=Laravel App
+sonar.projectVersion=1.0
+sonar.sourceEncoding=UTF-8
+sonar.host.url=http://127.0.0.1:9000
+sonar.sources=./app
+sonar.login=admin
+sonar.password=admin
+
+# Optional properties
+# sonar.php.executable=path/to/php
+# sonar.exclusions=frontend/app/common/libraries/**,**/*.css,**/*.js,**/*.html,**/*.scss,**/*.mixins.less

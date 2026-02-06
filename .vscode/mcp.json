@@ -1,0 +1,17 @@
+{
+    "servers": {
+        "laravel-boost": {
+            "command": "docker",
+            "args": [
+                "exec",
+                "-i",
+                "-u",
+                "www-data",
+                "laravel_php_main",
+                "php",
+                "artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
