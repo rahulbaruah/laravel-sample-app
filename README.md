@@ -1,4 +1,8 @@
-# Laravel E-Commerce Backend
+#
+
+<p style="background-color:#222;color:#fff;font-weight:bold;border-left:6px solid #ffc107;padding:12px;border-radius:4px;">This is just sample code for preview only</p>
+
+# Laravel E-Commerce Backend — Sample Preview
 
 Welcome to the Laravel E-Commerce RESTful API backend! This project provides a scalable, headless e-commerce platform built on Laravel 11, designed for modern web, mobile, and third-party integrations.
 

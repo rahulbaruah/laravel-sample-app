@@ -1,0 +1,53 @@
+name: Laravel
+
+on:
+    push:
+        branches: ['master']
+    pull_request:
+        branches: ['master']
+
+jobs:
+    laravel-tests:
+        runs-on: ubuntu-latest
+        container: rahulbaruah/rahul-php-8.3.20-fpm-alpine3.20:latest
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Copy .env
+              run: php -r "file_exists('.env') || copy('.env.example', '.env');"
+
+            - name: Copy .env.testing
+              run: php -r "file_exists('.env.testing') || copy('.env.testing.example', '.env.testing');"
+
+            - name: Install Dependencies
+              run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
+
+            - name: Generate key
+              run: php artisan key:generate
+
+            - name: Directory Permissions
+              run: chmod -R 777 storage bootstrap/cache
+
+            - name: Create Database
+              run: |
+                  mkdir -p database
+                  touch database/database.sqlite
+
+            - name: Execute tests (Unit and Feature tests) via PHPUnit/Pest
+              env:
+                  DB_CONNECTION: sqlite
+                  DB_DATABASE: database/database.sqlite
+              run: php artisan test
+
+    deploy:
+        needs: laravel-tests
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Run Docker commands on remote server
+              uses: xxx

@@ -437,70 +437,70 @@ The following features are **explicitly out of scope** for this PRD:
 
 | Method | Endpoint | Purpose |
 |--------|----------|---------|
-| GET | `/api/products` | List products with pagination |
-| GET | `/api/products/{id}` | Product details |
-| GET | `/api/product-categories` | List categories |
-| GET | `/api/search` | Full-text search products/categories |
-| GET | `/api/search/autocomplete` | Search suggestions |
-| GET | `/api/featured/{slug}` | Featured product list by slug |
-| GET | `/api/similar-products/{id}` | Similar products for given product |
-| POST | `/api/contact-us` | Submit contact form |
-| POST | `/api/grow-with-us` | Submit partnership inquiry |
-| POST | `/api/login_check_phone` | Check phone availability & send OTP |
-| POST | `/api/otp_check` | Verify OTP & issue token |
-| POST | `/api/login` | Authenticate with phone + OTP token |
+| GET | `/api/random-articles` | List random articles |
+| GET | `/api/random-articles/{id}` | Get article details |
+| GET | `/api/random-categories` | List random categories |
+| GET | `/api/random-search` | Search random data |
+| GET | `/api/random-autocomplete` | Get random autocomplete suggestions |
+| GET | `/api/random-featured/{slug}` | Get random featured list |
+| GET | `/api/random-related/{id}` | Get related random items |
+| POST | `/api/random-feedback` | Submit random feedback |
+| POST | `/api/random-join` | Join random program |
+| POST | `/api/random-check` | Check random status |
+| POST | `/api/random-verify` | Verify random code |
+| POST | `/api/random-login` | Random login endpoint |
 
 ### Authenticated Endpoints (Sanctum Token Required)
 
 | Method | Endpoint | Purpose |
 |--------|----------|---------|
-| POST | `/api/logout` | Revoke API token |
-| GET | `/api/cart` | Get user's cart |
-| POST | `/api/cart/items` | Add item to cart |
-| PUT | `/api/cart/items/{item_id}` | Update cart item quantity |
-| DELETE | `/api/cart/items/{item_id}` | Remove item from cart |
-| POST | `/api/checkout` | Create order from cart |
-| GET | `/api/account/profile` | Get user profile |
-| PUT | `/api/account/profile` | Update user profile |
-| GET | `/api/account/addresses` | List user shipping addresses |
-| POST | `/api/account/addresses` | Create shipping address |
-| PUT | `/api/account/addresses/{id}` | Update shipping address |
-| DELETE | `/api/account/addresses/{id}` | Delete shipping address |
-| GET | `/api/account/orders` | List user's orders |
-| GET | `/api/account/orders/{id}` | Order details |
-| GET | `/api/account/wishlist` | List wishlist items |
-| POST | `/api/account/wishlist` | Add product to wishlist |
-| DELETE | `/api/account/wishlist/{id}` | Remove from wishlist |
-| POST | `/api/products/{id}/b2b-message` | Submit B2B quote request |
+| POST | `/api/random-logout` | Randomly log out user |
+| GET | `/api/random-basket` | Get user's random basket |
+| POST | `/api/random-basket/items` | Add item to random basket |
+| PUT | `/api/random-basket/items/{item_id}` | Update random basket item |
+| DELETE | `/api/random-basket/items/{item_id}` | Remove item from random basket |
+| POST | `/api/random-checkout` | Random checkout process |
+| GET | `/api/random-profile` | Get random user profile |
+| PUT | `/api/random-profile` | Update random user profile |
+| GET | `/api/random-addresses` | List random addresses |
+| POST | `/api/random-addresses` | Create random address |
+| PUT | `/api/random-addresses/{id}` | Update random address |
+| DELETE | `/api/random-addresses/{id}` | Delete random address |
+| GET | `/api/random-orders` | List random orders |
+| GET | `/api/random-orders/{id}` | Random order details |
+| GET | `/api/random-favorites` | List random favorites |
+| POST | `/api/random-favorites` | Add to random favorites |
+| DELETE | `/api/random-favorites/{id}` | Remove from random favorites |
+| POST | `/api/random-items/{id}/message` | Send random message about item |
 
 ### Admin Endpoints (Admin Authentication + Permissions)
 
 | Method | Endpoint | Purpose |
 |--------|----------|---------|
-| GET | `/api/admin/users` | List users with filtering |
-| POST | `/api/admin/users` | Create user |
-| GET | `/api/admin/users/{id}` | User details |
-| PUT | `/api/admin/users/{id}` | Update user |
-| DELETE | `/api/admin/users/{id}` | Delete user |
-| GET | `/api/admin/products` | List products |
-| POST | `/api/admin/products` | Create product |
-| PUT | `/api/admin/products/{id}` | Update product |
-| DELETE | `/api/admin/products/{id}` | Delete product |
-| POST | `/api/admin/products/{id}/media` | Upload product media |
-| POST | `/api/admin/products/{id}/b2b-prices` | Set B2B pricing |
-| GET | `/api/admin/orders` | List orders with filters |
-| GET | `/api/admin/orders/{id}` | Order details |
-| PUT | `/api/admin/orders/{id}` | Update order status |
-| GET | `/api/admin/categories` | List categories |
-| POST | `/api/admin/categories` | Create category |
-| PUT | `/api/admin/categories/{id}` | Update category |
-| GET | `/api/admin/roles` | List roles |
-| POST | `/api/admin/roles` | Create role with permissions |
-| GET | `/api/admin/permissions` | List available permissions |
-| GET | `/api/admin/contact-messages` | List contact form submissions |
-| GET | `/api/admin/featured-lists` | List featured product curations |
-| POST | `/api/admin/featured-lists` | Create featured list |
-| GET | `/api/admin/similar-products` | Manage similar product links |
+| GET | `/api/admin/random-users` | List random users |
+| POST | `/api/admin/random-users` | Create random user |
+| GET | `/api/admin/random-users/{id}` | Random user details |
+| PUT | `/api/admin/random-users/{id}` | Update random user |
+| DELETE | `/api/admin/random-users/{id}` | Delete random user |
+| GET | `/api/admin/random-items` | List random items |
+| POST | `/api/admin/random-items` | Create random item |
+| PUT | `/api/admin/random-items/{id}` | Update random item |
+| DELETE | `/api/admin/random-items/{id}` | Delete random item |
+| POST | `/api/admin/random-items/{id}/media` | Upload random item media |
+| POST | `/api/admin/random-items/{id}/prices` | Set random item prices |
+| GET | `/api/admin/random-orders` | List random orders |
+| GET | `/api/admin/random-orders/{id}` | Random order details |
+| PUT | `/api/admin/random-orders/{id}` | Update random order |
+| GET | `/api/admin/random-categories` | List random categories |
+| POST | `/api/admin/random-categories` | Create random category |
+| PUT | `/api/admin/random-categories/{id}` | Update random category |
+| GET | `/api/admin/random-roles` | List random roles |
+| POST | `/api/admin/random-roles` | Create random role |
+| GET | `/api/admin/random-permissions` | List random permissions |
+| GET | `/api/admin/random-feedbacks` | List random feedbacks |
+| GET | `/api/admin/random-lists` | List random lists |
+| POST | `/api/admin/random-lists` | Create random list |
+| GET | `/api/admin/random-links` | Manage random links |
 
 ---
 
